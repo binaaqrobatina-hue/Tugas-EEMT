@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piping Engineering 101 — Panduan Lengkap untuk Mahasiswa Teknik Kimia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:      #1a1a2e;
+      --paper:    #f5f0e8;
+      --cream:    #faf7f2;
+      --rust:     #c0392b;
+      --steel:    #2c3e50;
+      --gold:     #d4a017;
+      --sage:     #5b7c6c;
+      --copper:   #b87333;
+      --smoke:    #7f8c8d;
+      --border:   #d9cfc0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--steel);
+      color: #fff;
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,.02) 0px,
+        rgba(255,255,255,.02) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+    }
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      line-height: 1.15;
+      max-width: 760px;
+      margin: 0 auto 24px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.72);
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── TOC ── */
+    .toc-wrap {
+      max-width: 820px;
+      margin: 48px auto 0;
+      padding: 0 24px;
+    }
+    .toc {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rust);
+      border-radius: 6px;
+      padding: 28px 32px;
+    }
+    .toc-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin-bottom: 16px;
+    }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 6px 0; }
+    .toc a { color: var(--rust); text-decoration: none; font-weight: 500; }
+    .toc a:hover { text-decoration: underline; }
+
+    /* ── MAIN LAYOUT ── */
+    .main { max-width: 820px; margin: 0 auto; padding: 56px 24px 80px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .25em;
+      color: var(--rust);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--steel);
+      margin-bottom: 8px;
+      padding-top: 12px;
+    }
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--steel);
+      margin: 32px 0 12px;
+    }
+    h4 {
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--smoke);
+      margin: 24px 0 8px;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: #444;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--gold);
+      padding-left: 16px;
+    }
+    p { margin-bottom: 16px; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 56px 0;
+    }
+
+    /* ── CARD GRID ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .card h5 {
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: 6px;
+      color: var(--steel);
+    }
+    .card p {
+      font-size: .85rem;
+      color: #555;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .card.accent-rust  { border-top: 3px solid var(--rust); }
+    .card.accent-gold  { border-top: 3px solid var(--gold); }
+    .card.accent-sage  { border-top: 3px solid var(--sage); }
+    .card.accent-steel { border-top: 3px solid var(--steel); }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    thead tr { background: var(--steel); color: #fff; }
+    thead th { padding: 12px 14px; text-align: left; font-weight: 600; font-size: .8rem; letter-spacing: .05em; }
+    tbody tr:nth-child(even) { background: var(--cream); }
+    tbody tr:hover { background: #ede8de; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td strong { color: var(--steel); }
+
+    /* ── CALLOUT / BLOCKQUOTE ── */
+    .callout {
+      background: #fff8ec;
+      border: 1px solid #f0d59a;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-size: .92rem;
+    }
+    .callout strong { color: #7a5e00; }
+
+    /* ── PILL TAGS ── */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .pill {
+      font-family: 'DM Mono', monospace;
+      font-size: .75rem;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid;
+    }
+    .pill-rust   { background: #fdecea; color: var(--rust); border-color: #f5b7b1; }
+    .pill-steel  { background: #eaf0f6; color: var(--steel); border-color: #aec6db; }
+    .pill-sage   { background: #eaf4f0; color: var(--sage); border-color: #a9cebe; }
+    .pill-gold   { background: #fdf8e8; color: #7a5e00; border-color: #e8cc7a; }
+
+    /* ── SYMBOL LEGEND GRID ── */
+    .symbol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .symbol-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .symbol-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background: var(--steel);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .symbol-box svg { width: 26px; height: 26px; }
+    .symbol-item h6 { font-size: .82rem; font-weight: 600; margin-bottom: 2px; color: var(--steel); }
+    .symbol-item p  { font-size: .78rem; color: #666; margin: 0; line-height: 1.4; }
+
+    /* ── COLOR CODE TABLE ── */
+    .color-row { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
+    .color-swatch {
+      width: 52px;
+      height: 30px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,.1);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+    .color-desc { font-size: .88rem; }
+    .color-desc strong { display: block; margin-bottom: 2px; }
+
+    /* ── HAZOP GUIDE WORD ── */
+    .guideword-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .gw {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .gw-head {
+      background: var(--steel);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: .8rem;
+      font-weight: 500;
+      padding: 8px 12px;
+    }
+    .gw-body {
+      padding: 10px 12px;
+      font-size: .82rem;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    /* ── TIMELINE (pipe schedule) ── */
+    .schedule-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      margin: 20px 0;
+    }
+    .sch-item {
+      flex: 1;
+      text-align: center;
+      border-radius: 6px;
+      padding: 12px 4px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    .post-footer {
+      margin-top: 64px;
+      padding: 32px;
+      background: var(--steel);
+      color: rgba(255,255,255,.75);
+      border-radius: 8px;
+      text-align: center;
+      font-size: .88rem;
+    }
+    .post-footer strong { color: var(--gold); }
+    .post-footer .tag-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+    .post-footer .tag { background: rgba(255,255,255,.1); border-radius: 99px; padding: 4px 14px; font-size: .78rem; }
+
+    @media (max-width: 600px) {
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .guideword-grid { grid-template-columns: 1fr 1fr; }
+      .symbol-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<header class="hero">
+  <span class="hero-label">📖 Teknik Kimia × Piping Engineering</span>
+  <h1>Panduan Lengkap Piping Engineering untuk Mahasiswa Teknik Kimia</h1>
+  <p>Fastener, Joint &amp; Support · Simbol PFD/P&amp;ID · Pipe Schedule · HAZOP &amp; HAZID · Pewarnaan Pipa — semua dalam satu artikel.</p>
+  <div class="hero-meta">
+    <span>📌 Referensi ASME · ISA · ANSI</span>
+    <span>🎓 Level: Undergraduate</span>
+    <span>⏱ Baca ~15 menit</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════ TOC ═══════════════════════════════ -->
+<div class="toc-wrap">
+  <nav class="toc">
+    <div class="toc-title">📋 Daftar Isi</div>
+    <ol>
+      <li><a href="#sec1">Fastener — Pengencang Mekanis dalam Sistem Perpipaan</a></li>
+      <li><a href="#sec2">Joint — Sambungan Pipa</a></li>
+      <li><a href="#sec3">Support — Penopang Pipa</a></li>
+      <li><a href="#sec4">Legend Simbol PFD / P&amp;ID</a></li>
+      <li><a href="#sec5">Pipe Schedule</a></li>
+      <li><a href="#sec6">HAZOP &amp; HAZID</a></li>
+      <li><a href="#sec7">Pewarnaan Pipa / Pipeline Color Coding</a></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
+<main class="main">
+
+  <!-- ─────────────── SECTION 1: FASTENER ─────────────── -->
+  <section id="sec1">
+    <span class="section-num">01 / Fastener</span>
+    <h2>Fastener — Pengencang Mekanis</h2>
+    <p class="lead">Fastener adalah elemen mekanis yang digunakan untuk menyatukan, mengikat, atau mengamankan dua atau lebih komponen secara rigid. Dalam sistem perpipaan, fastener berperan penting untuk menghubungkan pipa ke struktur pendukung, flange ke flange, dan komponen lainnya.</p>
+
+    <h3>Kegunaan Umum Fastener</h3>
+    <div class="card-grid">
+      <div class="card accent-rust">
+        <span class="card-icon">🔩</span>
+        <h5>Menyatukan Komponen</h5>
+        <p>Mengikat dua atau lebih bagian sistem perpipaan menjadi satu kesatuan rigid yang kuat.</p>
+      </div>
+      <div class="card accent-gold">
+        <span class="card-icon">🔧</span>
+        <h5>Dismantling / Bongkar Pasang</h5>
+        <p>Memungkinkan pembongkaran tanpa merusak komponen — penting untuk maintenance rutin.</p>
+      </div>
+      <div class="card accent-sage">
+        <span class="card-icon">🛡️</span>
+        <h5>Menahan Beban</h5>
+        <p>Mendistribusikan gaya tekan dan gaya geser agar pipa dan fitting tidak bergeser.</p>
+      </div>
+      <div class="card accent-steel">
+        <span class="card-icon">⚡</span>
+        <h5>Attachment ke Support</h5>
+        <p>Mengencangkan pipa ke struktur baja, beton, atau rangka bangunan industri.</p>
+      </div>
+    </div>
+
+    <h3>Jenis-Jenis Fastener &amp; Kegunaannya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis Fastener</th>
+            <th>Deskripsi</th>
+            <th>Kegunaan Spesifik</th>
+            <th>Sifat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Stud Bolt + Nut</strong></td>
+            <td>Baut berulir penuh dengan dua mur heksagonal berat</td>
+            <td>Pengencang flange pada sambungan pipa bertekanan tinggi</td>
+            <td>Non-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>Machine Bolt + Nut</strong></td>
+            <td>Baut mesin standar dengan mur</td>
+            <td>Koneksi umum pada struktur perpipaan yang tidak terlalu kritis</td>
+            <td>Non-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>U-Bolt</strong></td>
+            <td>Baut berbentuk huruf U dengan dua lengan berulir</td>
+            <td>Mengencangkan pipa ke hanger, guide, atau struktur. Mencegah pipa tertarik keluar (pull-out)</td>
+            <td>Non-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>Rivet</strong></td>
+            <td>Paku keling silindris dengan kepala di satu ujung</td>
+            <td>Sambungan permanen, tahan gaya geser tinggi. Tidak dapat digunakan ulang setelah dibuka</td>
+            <td>Permanen</td>
+          </tr>
+          <tr>
+            <td><strong>Screw / Bolt</strong></td>
+            <td>Pengencang berulir berbagai ukuran</td>
+            <td>Pengikatan umum pada komponen perpipaan, flange kecil, instrumen</td>
+            <td>Non-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>PAT Fastener</strong></td>
+            <td>Powder-Actuated Tool fastener (nail / threaded stud)</td>
+            <td>Ditembakkan ke beton atau masonry untuk menempelkan hanger/support ke dinding</td>
+            <td>Semi-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>Mechanical Expansion Anchor</strong></td>
+            <td>Insert wedge-type anchor berlapis zinc</td>
+            <td>Dipasang di beton setelah beton mengeras; menopang beban pull-out dan shear dari pipe support</td>
+            <td>Semi-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>Retaining Ring</strong></td>
+            <td>Cincin metalik setengah lingkaran atau spiral</td>
+            <td>Menahan komponen berputar dalam housing mesin; pengencang non-permanen pada rotating equipment</td>
+            <td>Non-permanen</td>
+          </tr>
+          <tr>
+            <td><strong>Insert</strong></td>
+            <td>Sisipan ulir ke dalam material</td>
+            <td>Memperkuat joint, memperbaiki ulir yang aus, sebagai kunci pada rotating machinery</td>
+            <td>Campuran</td>
+          </tr>
+          <tr>
+            <td><strong>Pin (Cotter Pin)</strong></td>
+            <td>Pengencang tanpa ulir, dimasukkan ke lubang</td>
+            <td>Mencegah mur terlepas, pengunci sementara pada assembly</td>
+            <td>Non-permanen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>💡 Catatan Penting:</strong> Pemilihan material fastener harus mempertimbangkan lingkungan kerja (korosi, suhu, tekanan), berat, umur pakai, dan kemampuan re-use. Material umum: carbon steel, stainless steel, alloy steel, brass, dan titanium. Standar acuan: <em>ASME B18.6.2</em> untuk cap screw, dan <em>ASTM-A31</em> untuk steel rivets pada pressure vessel.
+    </div>
+
+    <h3>Material Fastener Berdasarkan Kondisi Operasi</h3>
+    <div class="pills">
+      <span class="pill pill-steel">Carbon Steel — Umum/General</span>
+      <span class="pill pill-rust">Stainless Steel — Korosif/Higenis</span>
+      <span class="pill pill-gold">Alloy Steel — High Temp/High Press</span>
+      <span class="pill pill-sage">Brass/Bronze — Non-sparking</span>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ─────────────── SECTION 2: JOINT ─────────────── -->
+  <section id="sec2">
+    <span class="section-num">02 / Joint</span>
+    <h2>Joint — Sambungan Pipa</h2>
+    <p class="lead">Joint atau sambungan pipa adalah metode yang digunakan untuk menghubungkan dua segmen pipa atau fitting agar aliran fluida dapat berpindah tanpa kebocoran. Pemilihan jenis joint bergantung pada material pipa, tekanan operasi, suhu, dan kebutuhan maintenance.</p>
+
+    <h3>Klasifikasi Joint Berdasarkan Keterlepasan</h3>
+    <div class="card-grid">
+      <div class="card accent-rust">
+        <span class="card-icon">🔒</span>
+        <h5>Permanent Joint</h5>
+        <p>Tidak dapat dibuka tanpa merusak komponen. Contoh: welded joint, riveted joint, soldered joint.</p>
+      </div>
+      <div class="card accent-sage">
+        <span class="card-icon">🔓</span>
+        <h5>Non-Permanent Joint</h5>
+        <p>Dapat dibuka dan dipasang kembali. Contoh: flanged joint, threaded joint, grooved coupling.</p>
+      </div>
+    </div>
+
+    <h3>Jenis-Jenis Joint dan Kegunaannya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis Joint</th>
+            <th>Mekanisme</th>
+            <th>Kegunaan Spesifik</th>
+            <th>Standar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Flanged Joint</strong></td>
+            <td>Dua flange dikencangkan dengan stud bolt + nut, dengan gasket di antaranya</td>
+            <td>Sistem perpipaan yang memerlukan pembongkaran untuk maintenance; pipa bertekanan tinggi; koneksi ke pompa/valve besar</td>
+            <td>ASME B16.5</td>
+          </tr>
+          <tr>
+            <td><strong>Threaded Joint (NPT)</strong></td>
+            <td>Ulir taper dipotong di ujung pipa; sealant PTFE tape diaplikasikan</td>
+            <td>Pipa gas alam, propana, sistem fire sprinkler; pipa baja untuk bangunan. Labor-intensive, butuh perencanaan urutan pemasangan</td>
+            <td>ASME B1.20.1</td>
+          </tr>
+          <tr>
+            <td><strong>Butt Weld Joint</strong></td>
+            <td>Ujung pipa dilas secara langsung — permanent</td>
+            <td>Sistem perpipaan high-pressure/high-temperature. Sambungan terkuat, tidak dapat dibongkar</td>
+            <td>ASME B31.3</td>
+          </tr>
+          <tr>
+            <td><strong>Socket Weld Joint</strong></td>
+            <td>Pipa dimasukkan ke dalam fitting lalu dilas keliling</td>
+            <td>Pipa kecil (≤ 2") pada sistem bertekanan tinggi</td>
+            <td>ASME B16.11</td>
+          </tr>
+          <tr>
+            <td><strong>Grooved / Victaulic Joint</strong></td>
+            <td>Alur dibuat di ujung pipa; coupling housing + gasket + bolt-nut mengunci alur</td>
+            <td>Pemasangan cepat di lapangan tanpa pengelasan; system fire protection, HVAC, wastewater</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Solvent Cement Joint</strong></td>
+            <td>Pelarut melarutkan dan meleburkan permukaan plastik</td>
+            <td>Pipa PVC/CPVC/ABS untuk drain, vent, waste (DWV system)</td>
+            <td>ASTM D2564</td>
+          </tr>
+          <tr>
+            <td><strong>Compression/Mechanical Joint</strong></td>
+            <td>Sleeve elastomer + klem logam menekan ujung pipa</td>
+            <td>Menyambung material pipa berbeda (transition coupling); fleksibel untuk meredam vibrasi</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Shielded Coupling</strong></td>
+            <td>Elastomeric sleeve + metal shield + screw band clamp</td>
+            <td>DWV systems; dapat menopang sebagian berat pipa saat direkomendasikan produsen</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><strong>Rubber Ring (Bell-Spigot)</strong></td>
+            <td>Ujung pipa dimasukkan ke bell-end; ring karet ditekan</td>
+            <td>Saluran tanah, sewer, drain; pipa clay vitrified</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>🔑 Tip:</strong> Sealant dan gasket berperan krusial pada joint. Gasket umum menurut ASME B16.20: non-metallic, spiral-wound, dan ring-joint. Semakin tinggi tekanan dan suhu, semakin ketat persyaratan gasket material (contoh: spiral wound untuk high-temp steam).
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ─────────────── SECTION 3: SUPPORT ─────────────── -->
+  <section id="sec3">
+    <span class="section-num">03 / Support</span>
+    <h2>Support — Penopang Pipa</h2>
+    <p class="lead">Pipe support adalah komponen struktural yang menopang, mengarahkan, dan menahan gerakan pipa dalam sistem perpipaan industri. Fungsi utamanya adalah mendistribusikan berat pipa + fluida + insulasi secara merata, mencegah sagging (melorot), dan melindungi nozzle peralatan dari overloading.</p>
+
+    <h3>Kegunaan Umum Support</h3>
+    <div class="card-grid">
+      <div class="card accent-rust">
+        <span class="card-icon">⚖️</span>
+        <h5>Distribusi Beban</h5>
+        <p>Mendistribusikan berat pipa secara merata; mencegah stress concentration yang bisa menyebabkan deformasi.</p>
+      </div>
+      <div class="card accent-gold">
+        <span class="card-icon">📐</span>
+        <h5>Menjaga Alignment</h5>
+        <p>Mempertahankan posisi pipa sesuai desain; mencegah lendutan berlebih (excessive deflection).</p>
+      </div>
+      <div class="card accent-sage">
+        <span class="card-icon">🌡️</span>
+        <h5>Thermal Expansion</h5>
+        <p>Mengakomodasi atau mengendalikan pergerakan pipa akibat pemuaian thermal agar tidak merusak system.</p>
+      </div>
+      <div class="card accent-steel">
+        <span class="card-icon">🌊</span>
+        <h5>Reduksi Vibrasi</h5>
+        <p>Meminimalkan getaran dari pompa, kompresor, dan aliran fluida agar tidak merusak pipa jangka panjang.</p>
+      </div>
+    </div>
+
+    <h3>Jenis-Jenis Support &amp; Kegunaannya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis Support</th>
+            <th>Deskripsi</th>
+            <th>Kegunaan Spesifik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pipe Shoe</strong></td>
+            <td>Pelat baja las ke pipa, bertumpu pada struktur. Bisa slide</td>
+            <td>Pipa horizontal yang mengalami pergerakan aksial (thermal expansion); mendistribusikan beban merata. Mencegah pipa kontak langsung dengan insulation support</td>
+          </tr>
+          <tr>
+            <td><strong>Pipe Saddle</strong></td>
+            <td>Cradle yang memeluk bagian bawah pipa</td>
+            <td>Penopang lateral; menjaga alignment pipa; meminimalkan vibrasi. Mirip pelana kuda menopang pengendara</td>
+          </tr>
+          <tr>
+            <td><strong>Pipe Trunnion</strong></td>
+            <td>Pipa pendek las ke pipa utama (vertikal/horizontal)</td>
+            <td>Mendukung pipa yang mengalami ekspansi/kontraksi thermal; untuk elbow horizontal. Panjang trunnion harus sependek mungkin</td>
+          </tr>
+          <tr>
+            <td><strong>Spring Hanger</strong></td>
+            <td>Hanger dengan spring internal (variable atau constant)</td>
+            <td>Pipa dengan beban berubah akibat thermal movement; mencegah overstress pada nozzle equipment. Pin spring dilepas hanya saat siap start-up</td>
+          </tr>
+          <tr>
+            <td><strong>Rigid Hanger / Rod Hanger</strong></td>
+            <td>Rod penggantung rigid dari struktur atas</td>
+            <td>Pipa horizontal biasa tanpa vertical movement. Clevis hanger: dapat vertical adjustment untuk berbagai ukuran pipa</td>
+          </tr>
+          <tr>
+            <td><strong>Pipe Anchor</strong></td>
+            <td>Melekat rigid ke pipa DAN struktur — no movement</td>
+            <td>Titik fixed point dalam sistem; membagi pipa menjadi zona thermal expansion terpisah. Wajib di battery limits</td>
+          </tr>
+          <tr>
+            <td><strong>Pipe Guide</strong></td>
+            <td>Membatasi gerakan lateral, membiarkan gerakan aksial</td>
+            <td>Menjaga line spacing di pipe rack; mencegah gerakan sideway. Berbeda dengan anchor — pipa masih bisa slide longitudinal</td>
+          </tr>
+          <tr>
+            <td><strong>Riser Clamp</strong></td>
+            <td>Clamp dengan load bolt untuk pipa vertikal</td>
+            <td>Menopang pipa vertikal (riser); mentransfer beban pipa ke struktur; mengakomodasi thermal expansion vertikal</td>
+          </tr>
+          <tr>
+            <td><strong>Two-Bolt / Three-Bolt Clamp</strong></td>
+            <td>Clamp dengan 2 atau 3 baut pengunci</td>
+            <td>2-bolt: pipa horizontal, beban tidak besar, tanpa insulation. 3-bolt: pipa panas dengan insulasi tebal, load lebih besar</td>
+          </tr>
+          <tr>
+            <td><strong>Dummy Support</strong></td>
+            <td>Pipa stub las ke pipa utama, bertumpu pada struktur</td>
+            <td>Pipa vertikal di control valve station atau pump piping; base-nya bisa di steel, beton, atau spring support</td>
+          </tr>
+          <tr>
+            <td><strong>Wear Pad</strong></td>
+            <td>Pelat pelindung las ke pipa di titik kontak support</td>
+            <td>Mencegah abrasi dan friction antara pipa dan support; memperpanjang umur pipa</td>
+          </tr>
+          <tr>
+            <td><strong>Snubber</strong></td>
+            <td>Perangkat yang kaku terhadap beban dinamik, fleksibel terhadap beban statis</td>
+            <td>Perlindungan terhadap seismic, water hammer, safety valve discharge. Direkomendasikan oleh stress engineer</td>
+          </tr>
+          <tr>
+            <td><strong>Slide Plate</strong></td>
+            <td>Bearing surface untuk mengurangi friction</td>
+            <td>Digunakan bersama pipe shoe pada pipa yang bergerak aksial; mengurangi gaya gesek antara shoe dan struktur</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>📌 Standar Desain:</strong> Pipe support dirancang sesuai <em>ASME B31.3 Process Piping</em>. Semua anchor, guide, dan spring yang ada dalam stress analysis report tidak boleh ditambah atau dihilangkan tanpa izin stress analysis engineer. Material support harus serupa dengan material pipa yang ditopang untuk perilaku yang konsisten.
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ─────────────── SECTION 4: PFD SYMBOLS ─────────────── -->
+  <section id="sec4">
+    <span class="section-num">04 / PFD & P&ID Symbols</span>
+    <h2>Legend Simbol PFD / P&amp;ID</h2>
+    <p class="lead">PFD (Process Flow Diagram) adalah gambaran besar aliran proses. P&amp;ID (Piping &amp; Instrumentation Diagram) adalah versi detail yang menampilkan SEMUA komponen, instrumen, dan kendali. Memahami simbolnya adalah <em>skill fundamental</em> seorang process/chemical engineer.</p>
+
+    <div class="callout">
+      <strong>🌐 Standar Utama:</strong> <em>ISA S5.1 (ANSI/ISA-5.1-2009)</em> — dominan di oil &amp; gas dan petrochemical worldwide. <em>ISO 14617</em> — lebih umum di industri Eropa. Simbol <strong>bisa berbeda antar perusahaan</strong> — selalu cek legend sheet proyek terlebih dahulu!
+    </div>
+
+    <!-- LINES -->
+    <h3>🔗 Simbol Garis (Lines)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Jenis Garis</th><th>Tampilan</th><th>Arti</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Solid Line Tebal</strong></td><td>————</td><td>Main process pipe (aliran fluida utama)</td></tr>
+          <tr><td><strong>Solid Line Tipis</strong></td><td>— — —</td><td>Utility / secondary pipe</td></tr>
+          <tr><td><strong>Dashed Line (- - -)</strong></td><td>- - - - -</td><td>Sinyal pneumatik</td></tr>
+          <tr><td><strong>Dashed + Dot (-.-)</strong></td><td>-·-·-·-</td><td>Sinyal elektrik</td></tr>
+          <tr><td><strong>Double Dashed (= = =)</strong></td><td>══════</td><td>Software / data link</td></tr>
+          <tr><td><strong>Insulation Symbol</strong></td><td>〰〰〰</td><td>Pipa berinsulasi (heat conservation / personnel protection)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- VALVES -->
+    <h3>🚿 Simbol Valve</h3>
+    <p>Simbol dasar semua valve adalah <strong>dua segitiga yang saling bersentuhan di ujungnya (bowtie shape)</strong>. Jenis valve dibedakan dari tambahan simbol di atas atau di bawah bentuk dasar ini. Actuator ditambahkan di atas simbol valve.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Valve</th><th>Ciri Simbol</th><th>Fungsi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Gate Valve</strong></td><td>Bowtie dasar, tanpa tambahan</td><td>Isolasi on/off; full-open atau full-close. Tidak untuk throttling</td></tr>
+          <tr><td><strong>Globe Valve</strong></td><td>Bowtie + lingkaran di tengah</td><td>Throttling aliran; pressure drop lebih tinggi dari gate valve</td></tr>
+          <tr><td><strong>Ball Valve</strong></td><td>Bowtie + kotak/lingkaran</td><td>On/off cepat; full-bore; low pressure drop</td></tr>
+          <tr><td><strong>Check Valve</strong></td><td>Bowtie + tanda panah/segitiga tertutup</td><td>Mencegah backflow (aliran balik)</td></tr>
+          <tr><td><strong>Butterfly Valve</strong></td><td>Bowtie + garis horizontal di tengah</td><td>Large-diameter; throttling; low pressure service</td></tr>
+          <tr><td><strong>Control Valve</strong></td><td>Bowtie + diaphragm actuator (segitiga atas)</td><td>Pengendalian aliran otomatis berdasarkan sinyal kontroler</td></tr>
+          <tr><td><strong>Safety/Relief Valve</strong></td><td>Bowtie + tanda spring atau huruf P</td><td>Melindungi sistem dari overpressure; self-regulated</td></tr>
+          <tr><td><strong>Needle Valve</strong></td><td>Bowtie + garis diagonal</td><td>Flow presisi rendah; fine-tuning; instrumen service</td></tr>
+          <tr><td><strong>Plug Valve</strong></td><td>Bowtie + persegi panjang</td><td>On/off; multi-port untuk switching aliran</td></tr>
+          <tr><td><strong>Solenoid Valve (SOV)</strong></td><td>Bowtie + solenoid symbol (kotak dengan lilitan)</td><td>On/off elektromekanis; remote operated</td></tr>
+          <tr><td><strong>MOV (Motor Operated)</strong></td><td>Bowtie + M (motor actuator)</td><td>On/off jarak jauh via motor listrik; untuk shutdown</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>📌 Koneksi Valve:</strong> Flanged = garis tegak lurus di ujung | Threaded = lingkaran kecil hollow | Welded = kotak kecil solid | Socket Weld = kotak hollow. Valve yang di-lock: LO (Locked Open), LC (Locked Closed).
+    </div>
+
+    <!-- PUMP -->
+    <h3>⚙️ Simbol Pompa (Pump)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Jenis Pompa</th><th>Ciri Simbol</th><th>Kegunaan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Centrifugal Pump</strong></td><td>Lingkaran dengan panah masuk dan keluar; garis impeller</td><td>Fluida volume besar, head rendah-sedang; paling umum di industri proses</td></tr>
+          <tr><td><strong>Gear Pump (Rotary PD)</strong></td><td>Lingkaran dengan simbol gear di dalam</td><td>Fluida kental (viscous), pressure tinggi, flow rate kecil</td></tr>
+          <tr><td><strong>Screw Pump</strong></td><td>Simbol spiral/screw dalam lingkaran</td><td>Fluida kental, flow stabil tanpa pulsasi</td></tr>
+          <tr><td><strong>Reciprocating Pump</strong></td><td>Kotak/silinder dengan simbol piston</td><td>High pressure, low flow; metering pump; pulsating flow</td></tr>
+          <tr><td><strong>Vertical Pump</strong></td><td>Simbol centrifugal diputar 90°</td><td>Sump pump, submersible, column-type untuk sumur dalam</td></tr>
+          <tr><td><strong>Vacuum Pump</strong></td><td>Lingkaran dengan arah aliran ke dalam sistem vacuum</td><td>Membuat kondisi vakum untuk proses distilasi, evaporasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FLANGE -->
+    <h3>🔗 Simbol Flange &amp; Piping Components</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Komponen</th><th>Simbol / Ciri</th><th>Fungsi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Flanged Connection</strong></td><td>Dua garis tegak lurus di ujung pipa, sedikit jarak</td><td>Valve/equipment dapat dilepas tanpa memotong pipa</td></tr>
+          <tr><td><strong>Blind Flange</strong></td><td>Flange + garis penutup solid</td><td>Menutup ujung pipa; isolasi bagian pipa untuk maintenance</td></tr>
+          <tr><td><strong>Spectacle Blind</strong></td><td>Dua lingkaran bertumpu (kacamata) — open disc &amp; blind disc</td><td>Blind untuk isolasi positif; spek bisa dibalik untuk open/close</td></tr>
+          <tr><td><strong>Concentric Reducer</strong></td><td>Garis pipa menyempit secara simetris</td><td>Transisi ukuran pipa; concentric = center line sama</td></tr>
+          <tr><td><strong>Eccentric Reducer</strong></td><td>Garis pipa menyempit tidak simetris</td><td>Mencegah air pocket di pipa horizontal; drain/vent</td></tr>
+          <tr><td><strong>Orifice Plate</strong></td><td>Garis tegak lurus tunggal di dalam pipa + tag FE</td><td>Pengukuran flow berdasarkan pressure differential</td></tr>
+          <tr><td><strong>Strainer (Y/Basket)</strong></td><td>Simbol saringan (diamond atau Y shape)</td><td>Menyaring padatan dari fluida sebelum masuk pompa/valve</td></tr>
+          <tr><td><strong>Steam Trap</strong></td><td>Simbol khusus hexagon atau lingkaran dengan tanda ST</td><td>Membuang kondensat dari sistem steam tanpa membuang steam</td></tr>
+          <tr><td><strong>Rupture Disk</strong></td><td>Garis arkus di dalam pipa</td><td>Proteksi overpressure satu kali pakai (non-reclosing)</td></tr>
+          <tr><td><strong>Sight Glass</strong></td><td>Dua lingkaran kecil pada pipa</td><td>Observasi visual kondisi aliran fluida</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INSTRUMENTS -->
+    <h3>📟 Simbol Instrumen (ISA S5.1)</h3>
+    <p>Instrumen direpresentasikan dengan <strong>lingkaran (bubble)</strong> berisi kode huruf. Garis dalam/di lingkaran menunjukkan lokasi pemasangan:</p>
+    <div class="card-grid">
+      <div class="card accent-steel">
+        <span class="card-icon">⭕</span>
+        <h5>Field Instrument</h5>
+        <p>Lingkaran tanpa garis = dipasang di lapangan, accessible oleh operator lapangan.</p>
+      </div>
+      <div class="card accent-rust">
+        <span class="card-icon">⊖</span>
+        <h5>Control Room (Accessible)</h5>
+        <p>Lingkaran + garis solid = di panel kontrol utama, dapat diakses operator panel.</p>
+      </div>
+      <div class="card accent-gold">
+        <span class="card-icon">⊘</span>
+        <h5>Control Room (Inaccessible)</h5>
+        <p>Lingkaran + garis dashed = di lokasi auxiliary / tidak accessible / password-protected.</p>
+      </div>
+    </div>
+
+    <h4>Kode Huruf ISA — First Letter (Parameter yang Diukur)</h4>
+    <div class="pills">
+      <span class="pill pill-rust">F = Flow</span>
+      <span class="pill pill-steel">P = Pressure</span>
+      <span class="pill pill-gold">T = Temperature</span>
+      <span class="pill pill-sage">L = Level</span>
+      <span class="pill pill-rust">A = Analysis</span>
+      <span class="pill pill-steel">D = Density</span>
+      <span class="pill pill-gold">H = Hand (manual)</span>
+      <span class="pill pill-sage">S = Speed</span>
+    </div>
+    <h4>Second Letter (Fungsi Instrumen)</h4>
+    <div class="pills">
+      <span class="pill pill-rust">I = Indicator</span>
+      <span class="pill pill-steel">R = Recorder</span>
+      <span class="pill pill-gold">C = Controller</span>
+      <span class="pill pill-sage">T = Transmitter</span>
+      <span class="pill pill-rust">A = Alarm</span>
+      <span class="pill pill-steel">V = Valve (control element)</span>
+      <span class="pill pill-gold">E = Element (sensor)</span>
+    </div>
+    <div class="callout">
+      <strong>Contoh:</strong> <code>FIC</code> = Flow Indicating Controller | <code>PIC</code> = Pressure Indicating Controller | <code>TT</code> = Temperature Transmitter | <code>LI</code> = Level Indicator | <code>FE</code> = Flow Element (orifice plate, venturi)
+    </div>
+
+    <!-- EQUIPMENT -->
+    <h3>🏭 Simbol Equipment Lainnya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Equipment</th><th>Simbol Umum</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vessel / Drum</strong></td><td>Silinder vertikal/horizontal</td><td>Separator, surge drum, knock-out drum</td></tr>
+          <tr><td><strong>Distillation Column</strong></td><td>Silinder tinggi + internals (tray, packing)</td><td>Simbol berbeda untuk mist mat, packing bed, bubble cap tray, distributor</td></tr>
+          <tr><td><strong>Fixed Roof Tank</strong></td><td>Silinder + atap datar</td><td>Storage tank untuk crude, produk</td></tr>
+          <tr><td><strong>Floating Roof Tank</strong></td><td>Silinder tanpa atap (roof = floating)</td><td>Minimize vapor loss; untuk volatile hydrocarbon</td></tr>
+          <tr><td><strong>Shell &amp; Tube HE</strong></td><td>Kotak horizontal + garis tube di dalam</td><td>Heat exchanger paling umum; tanda panah masuk/keluar shell &amp; tube side</td></tr>
+          <tr><td><strong>Air Cooler (Fin Fan)</strong></td><td>Kotak horizontal + simbol fan di atas/bawah</td><td>Pendinginan menggunakan udara; tidak perlu cooling water</td></tr>
+          <tr><td><strong>Fired Heater/Furnace</strong></td><td>Kotak besar + simbol flame</td><td>Pemanasan via pembakaran bahan bakar; di refinery, ethylene plant</td></tr>
+          <tr><td><strong>Compressor (Centrifugal)</strong></td><td>Simbol mirip centrifugal pump tapi lebih besar, garis multiple</td><td>Kompresi gas; berbeda simbol untuk reciprocating, rotary, liquid ring</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ─────────────── SECTION 5: PIPE SCHEDULE ─────────────── -->
+  <section id="sec5">
+    <span class="section-num">05 / Pipe Schedule</span>
+    <h2>Pipe Schedule — Ketebalan Dinding Pipa</h2>
+    <p class="lead">Pipe schedule adalah sistem penomoran standar yang menunjukkan <strong>ketebalan dinding pipa</strong> (wall thickness). Semakin besar nomor schedule, semakin tebal dindingnya, semakin tinggi kemampuannya menahan tekanan — namun bore (diameter dalam) semakin kecil.</p>
+
+    <h3>Konsep Dasar</h3>
+    <div class="card-grid">
+      <div class="card accent-rust">
+        <span class="card-icon">📏</span>
+        <h5>NPS (Nominal Pipe Size)</h5>
+        <p>Sistem pelabelan diameter pipa dalam satuan inci. "Pipa 4 inci" = NPS 4, bukan berarti OD persis 4 inci. Ekuivalen Eropa: DN (diamètre nominal) dalam mm.</p>
+      </div>
+      <div class="card accent-gold">
+        <span class="card-icon">⭕</span>
+        <h5>OD (Outside Diameter)</h5>
+        <p>Diameter luar pipa — konstan untuk NPS tertentu. Untuk NPS ≤ 12", OD ≠ NPS. Untuk NPS ≥ 14", OD = NPS.</p>
+      </div>
+      <div class="card accent-sage">
+        <span class="card-icon">➖</span>
+        <h5>Wall Thickness = f(Schedule)</h5>
+        <p>Karena OD tetap, saat schedule naik → wall tebal → ID (bore) mengecil. Formula: Sch = 1000 × (P/S).</p>
+      </div>
+      <div class="card accent-steel">
+        <span class="card-icon">📊</span>
+        <h5>Standar Acuan</h5>
+        <p>ASME B36.10M: carbon &amp; alloy steel pipe. ASME B36.19M: stainless steel pipe. API 5L: line pipe.</p>
+      </div>
+    </div>
+
+    <h3>Daftar Schedule dan Aplikasinya</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Schedule</th><th>Alias</th><th>Wall Thickness Relatif</th><th>Aplikasi Umum</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Sch 5 / 5S</strong></td><td>—</td><td>Sangat tipis</td><td>Low pressure; non-critical service; pipa stainless untuk dairy/pharma</td></tr>
+          <tr><td><strong>Sch 10 / 10S</strong></td><td>—</td><td>Tipis</td><td>Low pressure; fire protection; cooling water return</td></tr>
+          <tr><td><strong>Sch 20 / 30</strong></td><td>—</td><td>Medium-tipis</td><td>Low-medium pressure; water service di diameter besar</td></tr>
+          <tr><td><strong>Sch 40 / 40S</strong></td><td>STD (Standard)</td><td>Standard</td><td>Paling umum digunakan. General service: air, water, gas, steam tekanan rendah-sedang. Default untuk kebanyakan instalasi</td></tr>
+          <tr><td><strong>Sch 80 / 80S</strong></td><td>XS (Extra Strong)</td><td>Tebal</td><td>High pressure; steam bertekanan sedang-tinggi; chemical service; underground</td></tr>
+          <tr><td><strong>Sch 100</strong></td><td>—</td><td>Sangat tebal</td><td>High pressure severe service</td></tr>
+          <tr><td><strong>Sch 120</strong></td><td>—</td><td>Sangat tebal</td><td>High pressure; high temperature service</td></tr>
+          <tr><td><strong>Sch 160</strong></td><td>—</td><td>Ekstrem tebal</td><td>Very high pressure; cryogenic service; severe corrosive</td></tr>
+          <tr><td><strong>XXS (Double Extra Strong)</strong></td><td>—</td><td>Tertinggi</td><td>Extremely high pressure; safety-critical applications</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Contoh Data Pipe Schedule (ASME B36.10M)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>NPS</th><th>DN</th><th>OD (mm)</th><th>Sch 40 WT (mm)</th><th>Sch 80 WT (mm)</th><th>Sch 160 WT (mm)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>½"</td><td>15</td><td>21.3</td><td>2.77</td><td>3.73</td><td>4.78</td></tr>
+          <tr><td>1"</td><td>25</td><td>33.4</td><td>3.38</td><td>4.55</td><td>6.35</td></tr>
+          <tr><td>2"</td><td>50</td><td>60.3</td><td>3.91</td><td>5.54</td><td>8.74</td></tr>
+          <tr><td>4"</td><td>100</td><td>114.3</td><td>6.02</td><td>8.56</td><td>13.49</td></tr>
+          <tr><td>6"</td><td>150</td><td>168.3</td><td>7.11</td><td>10.97</td><td>18.26</td></tr>
+          <tr><td>8"</td><td>200</td><td>219.1</td><td>8.18</td><td>12.70</td><td>23.01</td></tr>
+          <tr><td>12"</td><td>300</td><td>323.9</td><td>9.53</td><td>12.70</td><td>25.40</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>🔎 Perbedaan Sch 40 vs Sch 80:</strong> Keduanya memiliki OD yang sama untuk NPS yang sama. Perbedaannya hanya pada wall thickness dan ID. Sch 80 memiliki ID lebih kecil, pressure rating lebih tinggi, namun juga flow area lebih kecil dan harganya lebih mahal. Untuk stainless steel, tersedia suffix "S" (5S, 10S, 40S, 80S) sesuai ASME B36.19.
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ─────────────── SECTION 6: HAZOP & HAZID ─────────────── -->
+  <section id="sec6">
+    <span class="section-num">06 / HAZOP & HAZID</span>
+    <h2>HAZOP &amp; HAZID — Analisis Keselamatan Proses</h2>
+    <p class="lead">HAZOP dan HAZID adalah dua metode analisis risiko proaktif yang digunakan dalam industri proses untuk mengidentifikasi bahaya sebelum terjadi kecelakaan. Keduanya melibatkan tim multidisiplin dan pendekatan terstruktur — namun berbeda dalam tujuan, waktu pelaksanaan, dan kedalaman analisis.</p>
+
+    <!-- COMPARISON TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspek</th><th>HAZID</th><th>HAZOP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Kepanjangan</strong></td><td>Hazard Identification</td><td>Hazard and Operability Study</td></tr>
+          <tr><td><strong>Waktu Pelaksanaan</strong></td><td>Awal proyek / fase konseptual / saat ada perubahan besar</td><td>Detail design phase; saat P&amp;ID sudah matang</td></tr>
+          <tr><td><strong>Lingkup</strong></td><td>Broad — identifikasi bahaya secara luas termasuk eksternal (cuaca, lokasi, lingkungan)</td><td>Narrow — setiap node proses diperiksa secara sistematis dan detail</td></tr>
+          <tr><td><strong>Kedalaman Analisis</strong></td><td>High-level; tidak menyelami detail operasional</td><td>In-depth; setiap elemen diperiksa satu per satu</td></tr>
+          <tr><td><strong>Dokumen Acuan</strong></td><td>PFD, high-level design info</td><td>P&amp;ID (dokumen utama), MSDS, data sheet</td></tr>
+          <tr><td><strong>Guidewords</strong></td><td>Luas: Loss of containment, Collision, Dropped objects, Extreme weather</td><td>Spesifik proses: More/Less (flow, pressure, temp), No flow, Reverse, Other than</td></tr>
+          <tr><td><strong>Output</strong></td><td>Daftar bahaya, ranking risiko, rekomendasi design awal</td><td>Bahaya spesifik proses, safeguard (alarm, trip), rekomendasi safety system</td></tr>
+          <tr><td><strong>Dokumentasi</strong></td><td>Tidak wajib sangat formal</td><td>Sangat formal; bagian dari QRA (Quantitative Risk Assessment)</td></tr>
+          <tr><td><strong>Standar</strong></td><td>Kualitatif; OSHA PSM-compliant</td><td>IEC 61882; OSHA 29 CFR 1910.119</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>HAZID — Hazard Identification</h3>
+    <p>HAZID adalah pendekatan proaktif tingkat tinggi untuk mengidentifikasi seluruh potensi bahaya dari suatu sistem atau proses sebelum terjadi. Dilakukan melalui sesi brainstorming tim multidisiplin menggunakan checklist, PFD, dan guidewords yang luas.</p>
+    <h4>Tahapan HAZID</h4>
+    <div class="card-grid">
+      <div class="card accent-steel"><span class="card-icon">1️⃣</span><h5>Preparation</h5><p>Definisi scope &amp; objective; pilih anggota tim; tentukan metodologi.</p></div>
+      <div class="card accent-rust"><span class="card-icon">2️⃣</span><h5>Hazard Identification</h5><p>Brainstorming sistematis menggunakan checklist, flow diagram, guidewords luas.</p></div>
+      <div class="card accent-gold"><span class="card-icon">3️⃣</span><h5>Risk Ranking</h5><p>Klasifikasi bahaya berdasarkan probabilitas kejadian dan keparahan konsekuensi.</p></div>
+      <div class="card accent-sage"><span class="card-icon">4️⃣</span><h5>Documentation</h5><p>Laporan HAZID sebagai referensi permanen; rekomendasi tindakan pengurangan risiko.</p></div>
+    </div>
+
+    <h3>HAZOP — Hazard and Operability Study</h3>
+    <p>HAZOP adalah metode yang lebih detail dan sistematis yang memeriksa SETIAP elemen sistem untuk mengidentifikasi deviasi dari kondisi operasi normal yang dapat menimbulkan bahaya. HAZOP dianggap <em>de facto</em> industry standard untuk analisis keselamatan proses.</p>
+
+    <h4>Konsep Node dalam HAZOP</h4>
+    <p>Sistem dibagi menjadi <strong>node</strong> — seksi bermakna yang dapat ditentukan design intent-nya. Node ditunjukkan pada P&amp;ID. Untuk setiap node, guideword diterapkan ke setiap parameter proses secara sistematis.</p>
+
+    <h4>HAZOP Guidewords</h4>
+    <div class="guideword-grid">
+      <div class="gw"><div class="gw-head">NO / NONE</div><div class="gw-body">Tidak ada flow sama sekali. Ex: pompa mati, valve tertutup penuh.</div></div>
+      <div class="gw"><div class="gw-head">MORE</div><div class="gw-body">Lebih banyak dari desain. Ex: high flow, high pressure, high temp.</div></div>
+      <div class="gw"><div class="gw-head">LESS</div><div class="gw-body">Lebih sedikit dari desain. Ex: low flow, low pressure, low temp.</div></div>
+      <div class="gw"><div class="gw-head">REVERSE</div><div class="gw-body">Aliran terbalik dari arah yang dimaksud.</div></div>
+      <div class="gw"><div class="gw-head">OTHER THAN</div><div class="gw-body">Sesuatu lain yang tidak diinginkan hadir. Ex: kontaminasi, wrong composition.</div></div>
+      <div class="gw"><div class="gw-head">PART OF</div><div class="gw-body">Hanya sebagian dari kondisi desain yang terpenuhi. Ex: partial flow.</div></div>
+      <div class="gw"><div class="gw-head">AS WELL AS</div><div class="gw-body">Tambahan sesuatu yang tidak diinginkan. Ex: ada phase lain, impuritas.</div></div>
+      <div class="gw"><div class="gw-head">EARLY / LATE</div><div class="gw-body">Timing tidak sesuai. Ex: valve terbuka terlalu cepat/lambat.</div></div>
+    </div>
+
+    <h4>Industri Pengguna HAZOP</h4>
+    <div class="pills">
+      <span class="pill pill-rust">Oil &amp; Gas (Offshore/Onshore)</span>
+      <span class="pill pill-steel">Refinery &amp; Petrochemical</span>
+      <span class="pill pill-gold">Chemical Manufacturing</span>
+      <span class="pill pill-sage">Pharmaceutical</span>
+      <span class="pill pill-rust">Nuclear Power</span>
+      <span class="pill pill-steel">Mining</span>
+    </div>
+
+    <div class="callout">
+      <strong>💡 Ingat:</strong> Output HAZOP sering menjadi starting point untuk analisis lanjutan seperti <em>LOPA (Layers of Protection Analysis)</em> untuk merancang SIL (Safety Integrity Level) dari safety instrumented functions. P&amp;ID adalah dokumen referensi utama dalam HAZOP study!
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ─────────────── SECTION 7: COLOR CODING ─────────────── -->
+  <section id="sec7">
+    <span class="section-num">07 / Pewarnaan Pipa</span>
+    <h2>Pewarnaan Pipa / Pipeline Color Coding</h2>
+    <p class="lead">Pewarnaan pipa adalah praktik standar industri untuk mengidentifikasi konten dan bahaya dari fluida yang mengalir di dalam pipa. Tujuannya: mencegah kecelakaan akibat salah identifikasi, mempermudah emergency response, dan memastikan keselamatan pekerja dalam fasilitas industri.</p>
+
+    <div class="callout">
+      <strong>📜 Standar Utama:</strong> <strong>ANSI/ASME A13.1</strong> — standar paling luas digunakan di Amerika Utara dan industri oil &amp; gas global (pertama kali dibuat 1928, terakhir direvisi 2023). BS 1710 (UK/Commonwealth), ISO 14726 (Marine/International), IS 2379 (India).
+    </div>
+
+    <h3>Sistem Warna ANSI/ASME A13.1</h3>
+    <p>Sistem ANSI mengklasifikasikan fluida berdasarkan <strong>kategori bahaya</strong> (bukan jenis fluida), lalu menetapkan warna label. Berbeda dengan sistem Eropa/ISO yang menggunakan warna berdasarkan jenis substansi.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Warna Label</th><th>Warna Tulisan</th><th>Kategori Fluida</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span style="display:inline-block;background:#FFD700;padding:2px 10px;border-radius:4px;color:#222;font-size:.8rem">YELLOW</span></td>
+            <td>Hitam (Black)</td>
+            <td><strong>Flammable &amp; Oxidizing</strong></td>
+            <td>Gasoline, crude oil, LPG, LNG, natural gas, hydrogen</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#228B22;padding:2px 10px;border-radius:4px;color:#fff;font-size:.8rem">GREEN</span></td>
+            <td>Putih (White)</td>
+            <td><strong>Potable / Safe Water</strong></td>
+            <td>Air minum, cooling water, boiler feed water</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#1565C0;padding:2px 10px;border-radius:4px;color:#fff;font-size:.8rem">BLUE</span></td>
+            <td>Putih (White)</td>
+            <td><strong>Compressed Air</strong></td>
+            <td>Instrument air, plant air, pneumatic supply</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#C62828;padding:2px 10px;border-radius:4px;color:#fff;font-size:.8rem">RED</span></td>
+            <td>Putih (White)</td>
+            <td><strong>Fire Quenching Fluids</strong></td>
+            <td>Fire water, foam solution, CO₂ fire suppression</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#6D4C41;padding:2px 10px;border-radius:4px;color:#fff;font-size:.8rem">BROWN</span></td>
+            <td>Putih (White)</td>
+            <td><strong>Combustible Fluids</strong></td>
+            <td>Minyak diesel, fuel oil, fluida yang bisa terbakar tapi tidak flammable</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#FF6F00;padding:2px 10px;border-radius:4px;color:#fff;font-size:.8rem">ORANGE</span></td>
+            <td>Hitam (Black)</td>
+            <td><strong>Toxic / Corrosive (User Defined)</strong></td>
+            <td>Asam, basa, bahan kimia berbahaya (contoh: acid waste)</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#9C27B0;padding:2px 10px;border-radius:4px;color:#fff;font-size:.8rem">PURPLE</span></td>
+            <td>Putih (White)</td>
+            <td><strong>User Defined</strong></td>
+            <td>Didefinisikan sendiri oleh fasilitas; wajib ada dokumentasi &amp; training</td>
+          </tr>
+          <tr>
+            <td><span style="display:inline-block;background:#BDBDBD;padding:2px 10px;border-radius:4px;color:#222;font-size:.8rem">WHITE</span></td>
+            <td>Hitam (Black)</td>
+            <td><strong>User Defined</strong></td>
+            <td>Oksigen, nitrogen, atau fluida lain per definisi fasilitas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Perbandingan Standar Internasional</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fluida</th><th>ANSI/ASME A13.1 (USA)</th><th>BS 1710 (UK)</th><th>ISO 14726 (Marine)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fire Water</td><td>🔴 Red / White</td><td>🔴 Signal Red</td><td>🔴 Red</td></tr>
+          <tr><td>Potable Water</td><td>🟢 Green / White</td><td>🔵 Auxiliary Blue</td><td>🟢 Green</td></tr>
+          <tr><td>Compressed Air</td><td>🔵 Blue / White</td><td>🔵 Light Blue</td><td>🔵 Blue</td></tr>
+          <tr><td>Steam</td><td>Varies (user)</td><td>⬜ Silver-Grey</td><td>⬜ Silver</td></tr>
+          <tr><td>Flammable Gas</td><td>🟡 Yellow / Black</td><td>🟡 Canary Yellow</td><td>🟡 Yellow</td></tr>
+          <tr><td>Cooling Water</td><td>🟢 Green / White</td><td>🟢 Green</td><td>🟢 Green</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Elemen Label Pipa (ANSI A13.1)</h3>
+    <div class="card-grid">
+      <div class="card accent-rust">
+        <span class="card-icon">🎨</span>
+        <h5>Warna Background</h5>
+        <p>Menunjukkan kategori bahaya fluida. Ini elemen paling penting dan paling terlihat.</p>
+      </div>
+      <div class="card accent-gold">
+        <span class="card-icon">📝</span>
+        <h5>Teks / Legend</h5>
+        <p>Nama konten pipa (ex: "HOT WATER", "PROPANE", "STEAM 150 PSIG"). Harus terbaca dari jarak pandang normal.</p>
+      </div>
+      <div class="card accent-sage">
+        <span class="card-icon">➡️</span>
+        <h5>Direction Arrow</h5>
+        <p>Menunjukkan arah aliran fluida. Bisa satu arah atau dua arah.</p>
+      </div>
+      <div class="card accent-steel">
+        <span class="card-icon">⚠️</span>
+        <h5>GHS Pictogram</h5>
+        <p>Ditambahkan sejak revisi 2015 untuk fluida berbahaya sesuai Globally Harmonized System.</p>
+      </div>
+    </div>
+
+    <h3>Aturan Penempatan Label</h3>
+    <div class="callout">
+      Label pipa harus dipasang di lokasi yang mudah terlihat, yaitu: <strong>dekat valve dan flange</strong> · <strong>di perubahan arah</strong> · <strong>di kedua sisi dinding/lantai yang ditembus pipa</strong> · <strong>setiap 25–50 ft (7.5–15 m) pada jalur lurus</strong>. Untuk pipa berdiameter &lt;18mm, gunakan tag permanen. Pastikan label dibersihkan secara berkala agar warna tidak berubah karena debu atau kotoran.
+    </div>
+
+    <h3>Pewarnaan Berdasarkan Material Pipa (PFI ES-22)</h3>
+    <p>Selain pewarnaan berdasarkan konten fluida, ada juga sistem pewarnaan berdasarkan <strong>material pipa</strong> untuk identifikasi di warehouse/fabrication shop. Pipe Fabrication Institute (PFI) Standard ES-22 mengatur sistem ini untuk mencegah mix-up antara grade material yang berbeda (carbon steel, alloy steel, stainless steel, dst.).</p>
+    <div class="pills">
+      <span class="pill pill-steel">Carbon Steel (A106) — Unmarked</span>
+      <span class="pill pill-sage">Stainless 304 — Warna Tertentu</span>
+      <span class="pill pill-rust">Chrome-Moly P91 — Marking Khusus</span>
+      <span class="pill pill-gold">Duplex SS — Kode Perusahaan</span>
+    </div>
+  </section>
+
+  <!-- ── POST FOOTER ── -->
+  <div class="post-footer">
+    <strong>📚 Ringkasan &amp; Referensi</strong>
+    <p style="margin-top:12px">Artikel ini disusun berdasarkan standar ASME B31.3, ASME B36.10/19, ASME A13.1, ISA S5.1, IEC 61882, dan PFI ES-22. Untuk keperluan proyek industri nyata, selalu rujuk standar terbaru dan legend sheet spesifik proyek.</p>
+    <div class="tag-list">
+      <span class="tag">#PipingEngineering</span>
+      <span class="tag">#ChemicalEngineering</span>
+      <span class="tag">#HAZOP</span>
+      <span class="tag">#HAZID</span>
+      <span class="tag">#PID</span>
+      <span class="tag">#PFD</span>
+      <span class="tag">#PipeSchedule</span>
+      <span class="tag">#ProcessSafety</span>
+      <span class="tag">#UNSRI</span>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
